@@ -3,6 +3,7 @@
 #include <stdio.h>
 
 static int failures = 0;
+static int num_tests = 3;
 
 #define CHECK(condition)                                      \
     do {                                                      \
@@ -64,10 +65,37 @@ static void test_pop_and_peek_on_empty_stack(void)
 	stack_destroy(&stack);
 }
 
+static void test_push_pop_is_lifo(void)
+{
+	char_stack_t *stack = stack_init();
+
+	CHECK(stack != NULL);
+	if (stack == NULL) {
+		return;
+	}
+
+	CHECK(stack_push(stack, 'a') == STACK_OK);
+	CHECK(stack_push(stack, 'b') == STACK_OK);
+
+	char value = '\0';
+	CHECK(stack_pop(stack, &value) == STACK_OK);
+	CHECK(value == 'b');
+
+	CHECK(stack_pop(stack, &value) == STACK_OK);
+	CHECK(value == 'a');
+
+	CHECK(stack_is_empty(stack));
+
+	stack_destroy(&stack);
+}
+
 int main(void)
 {
+	fprintf(stdout, "Running tests for stack implementation...\n");
+
 	run_test("new stack is empty", test_new_stack_empty);
 	run_test("pop and peek operations on empty stack", test_pop_and_peek_on_empty_stack);
+	run_test("stack is a LIFO structure", test_push_pop_is_lifo);
 
 	if (failures != 0) {
 		fprintf(stderr, "%d check(s) failed\n", failures);
