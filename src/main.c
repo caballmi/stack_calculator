@@ -1,9 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int app_run(void) {
-	return 0;
-}
+#include "app.h"
 
 int main()
 {
