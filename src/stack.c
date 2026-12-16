@@ -1,5 +1,7 @@
 #include "stack.h"
 #include <stdlib.h>
+#include <err.h>
+
 
 char_stack_t *stack_init(void)
 {
@@ -14,20 +16,21 @@ char_stack_t *stack_init(void)
 }
 
 
-void stack_destroy(char_stack_t **stack)
+stack_status_t stack_destroy(char_stack_t **stack)
 {
 	// If the stack is NULL; do nothing.
-	if (stack == NULL || *stack == NULL) return;
+	if (stack == NULL || *stack == NULL) return STACK_ERR_NULL_PTR;
 
 	free((*stack)->items); // Release the character array
 	free(*stack);		   // Release the struct itself
 	*stack = NULL;		   // Clear the pointer to avoid accidental use later
+	return 0;
 }
 
 int stack_push(char_stack_t *stack, char value)
 {
-	// If stack is NULL, return with error status.
-	if (stack == NULL) return -1;
+	// If stack is NULL, return with error code 1.
+	if (stack == NULL) return STACK_ERR_NULL_PTR;
 
 	if (stack->size == stack->capacity) { // When the stack is at capacity
 		// If the stack is empty (capcity == 0), set capacity to 8
@@ -37,7 +40,7 @@ int stack_push(char_stack_t *stack, char value)
 		// Guard against overflow in the capacity calculation and allocation
 		if (new_capacity < stack->capacity ||
 	  		new_capacity > (size_t)-1 / sizeof(*stack->items)) {
-			return -1;
+			return 2;
 		}
 
 		// Reallocate memory for the items array with the updated capacity
@@ -60,6 +63,31 @@ int stack_push(char_stack_t *stack, char value)
 
 	return 0;
 }
+
+int stack_pop(char_stack_t *stack, char *value) {
+	if (stack == NULL) return STACK_ERR_NULL_PTR;
+	if (value == NULL) return STACK_ERR_INVALID;
+	if (stack_is_empty(stack)) return STACK_ERR_EMPTY;
+
+	// Update stack size
+	stack->size--;
+	// Assign popped item to value
+	*value = stack->items[stack->size];
+	return 0;
+}
+
+
+int stack_peek(const char_stack_t *stack, char *value)
+{
+	if (stack == NULL) return STACK_ERR_NULL_PTR;
+	if (value == NULL) return STACK_ERR_INVALID;
+	if (stack_is_empty(stack)) return STACK_ERR_EMPTY;
+
+	// Assign peeked item to value
+	*value = stack->items[stack->size-1];
+	return 0;
+}
+
 
 int stack_is_empty(const char_stack_t *stack)
 {
