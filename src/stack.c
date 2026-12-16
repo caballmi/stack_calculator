@@ -29,7 +29,7 @@ stack_status_t stack_destroy(char_stack_t **stack)
 
 int stack_push(char_stack_t *stack, char value)
 {
-	// If stack is NULL, return with error code 1.
+	// Check for NULL input
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
 
 	if (stack->size == stack->capacity) { // When the stack is at capacity
@@ -40,7 +40,7 @@ int stack_push(char_stack_t *stack, char value)
 		// Guard against overflow in the capacity calculation and allocation
 		if (new_capacity < stack->capacity ||
 	  		new_capacity > (size_t)-1 / sizeof(*stack->items)) {
-			return 2;
+			return STACK_ERR_FULL;
 		}
 
 		// Reallocate memory for the items array with the updated capacity
@@ -50,7 +50,7 @@ int stack_push(char_stack_t *stack, char value)
 		);
 
 		// Check that new_items was reallocated without issue
-		if (new_items == NULL) return -1;
+		if (new_items == NULL) return STACK_ERR_ALLOC;
 
 		// Assign new values for stack items and capacity
 		stack->items = new_items;
@@ -61,7 +61,7 @@ int stack_push(char_stack_t *stack, char value)
 	stack->items[stack->size] = value;
 	stack->size++;
 
-	return 0;
+	return STACK_OK;
 }
 
 int stack_pop(char_stack_t *stack, char *value) {
