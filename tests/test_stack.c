@@ -49,9 +49,25 @@ static void test_new_stack_empty(void)
 	CHECK(stack == NULL);
 }
 
+static void test_pop_and_peek_on_empty_stack(void)
+{
+	char_stack_t *stack = stack_init();
+
+	CHECK(stack != NULL);
+	if (stack == NULL) return;
+
+	char value = '\0';
+	CHECK(stack_is_empty(stack));
+	CHECK(stack_pop(stack, &value) == STACK_ERR_EMPTY);
+	CHECK(stack_peek(stack, &value) == STACK_ERR_EMPTY);
+
+	stack_destroy(&stack);
+}
+
 int main(void)
 {
 	run_test("new stack is empty", test_new_stack_empty);
+	run_test("pop and peek operations on empty stack", test_pop_and_peek_on_empty_stack);
 
 	if (failures != 0) {
 		fprintf(stderr, "%d check(s) failed\n", failures);
