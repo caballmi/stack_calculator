@@ -15,10 +15,10 @@ TARGET = calculator
 SRCS = src/main.c src/stack.c src/calculator.c
 
 # Create a list of object files from the list of source files
-OBJS = $(SRCS.c=.o)
+OBJS = $(SRCS:.c=.o)
 
 # Mark `all` and `clean` as action names rather than files
-.PHONY all clean
+.PHONY: all clean
 
 # Make `all` the default build target. Running `make` builds the executable.
 all: $(TARGET)
@@ -36,10 +36,9 @@ $(TARGET): $(OBJS)
 # with the same base name ending in '.c'.
 # 	$< expands to the first prerequisite, the '.c' file
 # 	$@ expands to the target, the '.o' file
-%.o: %.c
+src/%.o: src/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 	
 # Declare target named clean. Deletes the object files and executable
 clean:
 	rm -rf $(OBJS) $(TARGET)
-
