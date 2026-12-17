@@ -6,6 +6,12 @@
 #include "utils.h"
 #include "stack.h"
 
+/*
+ * @brief Determines whether a character is a mathematical operator.
+ *
+ * @param c The character to check.
+ * @return true if character is an operator, false otherwise
+ */
 bool is_operator(char c)
 {
 	return (c == '+' ||
@@ -16,8 +22,7 @@ bool is_operator(char c)
 		 	c == '^');
 }
 
-/**
- *
+/*
  * @brief Evaluates a character representing an operator within an
  * infix expression and determines its precedence.
  *
@@ -33,6 +38,14 @@ int operator_precedence(char c)
 	return -1;
 }
 
+/*
+ * @brief Evaluates a string, determining whether it is a valid
+ * infix mathematical expression.
+ *
+ * @param expr The expression to be evaluated.
+ * @return true if the expression is a valid infix expression,
+ * false otherwise
+ */
 bool is_valid_infix(const char *expr)
 {
 	// Empty or NULL string is invalid.
@@ -127,16 +140,27 @@ bool is_valid_postfix(const char *expr) {
 	return (stack_depth == 1);
 }
 
-int is_right_associative(char c) {
-	return c == '^';
-}
-
+/*
+ * @brief Converts an infix expression into a postfix expression.
+ *
+ * Makes use of a stack data structure and the Shunting Yard Algorithm
+ * to convert a mathematical expression in infix notation into postfix.
+ * 
+ * @param infix The expression to be converted into postfix notation.
+ *
+ * @return result The converted expression in postfix notation; returns
+ * NULL if any errors in allocation occur.
+ *
+ * @note Assumes that the input is a valid infix expression.
+ */
 char *infix_to_postfix(char *infix) {
 	// Handle NULL input
 	if (infix == NULL) return NULL;
+
 	// Determine length of output; accounting for the worst case where
 	// each number is followed by a space
 	size_t len = strlen(infix) * 2 + 2;
+
 	// Allocate memory for the result and initialize the stack;
 	char *result = (char *)malloc(sizeof(char) * len);
 	char_stack_t *stack = stack_init();
@@ -146,9 +170,10 @@ char *infix_to_postfix(char *infix) {
 		return NULL;
 	}
 
-	int result_idx = 0;
-	char top_char;
+	int result_idx = 0; // Used to update the result
+	char top_char;		// Used to hold data obtained from the stack
 
+	// Loop through the expression
 	for (int i = 0; i < len; ++i) {
 		char c = infix[i];
 		
@@ -161,21 +186,29 @@ char *infix_to_postfix(char *infix) {
 			result[result_idx] = ' ';
 			--i;
 		}
-		else if (c == '(')
+		else if (c == '(') // Push '(' onto the stack
 			stack_push(stack, c);
-		else if (c == ')')
+		else if (c == ')') {
+			// Pop operators from the stack and append them to the
+			// output until a '(' is reached
 			while (!stack_is_empty(stack)) {
 				stack_pop(stack, &top_char);
 				if (top_char == '(') break;
 				result[result_idx++] = top_char;
 				result[result_idx++] = ' ';
 			}
+		}
 		else {
 			int p_curr = operator_precedence(c);
+			// While the stack is not empty and the top is not '(',
+			// compare precedence.
 			while (!stack_is_empty(stack)) {
 				stack_peek(stack, &top_char);
 				if (top_char == '(') break;
 				int p_top = operator_precedence(top_char);
+				// If the operator has higher precedence
+				// or equal precedence and left->right associativity,
+				// pop from the stack onto the result.
 				if ((c != '^' && p_curr <= p_top) ||
 					(c == '^' && p_curr < p_top)) {
 					stack_pop(stack, &top_char);
@@ -183,13 +216,19 @@ char *infix_to_postfix(char *infix) {
 					result[result_idx++] = ' ';
 				}
 				else {
+					// Stop popping from the stack if the incoming
+					// operator has higher precedence or equal
+					// precedence with right->left associativity ('^')
 					break;
 				}
 			}
+			// Push the incoming operator onto the stack;
 			stack_push(stack, c);
 		}
 	}
 
+	// Pop all remaining operators from the stack and append them
+	// to the result.
 	while (!stack_is_empty(stack)) {
 		stack_pop(stack, &top_char);
 		result[result_idx++] = top_char;
@@ -206,6 +245,15 @@ char *infix_to_postfix(char *infix) {
 }
 
 
+/* 
+ * @brief Takes a string and determines if it is one of the following:
+ * 	- a valid infix expression
+ * 	- a valid postfix expression
+ * 	- none of the above; an invalid expression
+ *
+ * @param expr The string to be evaluated.
+ * @return expr_t enum value identifying the type of function it is.
+ */
 expr_t classify_expression(const char *expr) {
 	if (is_valid_infix(expr)) return EXPR_INFIX;
 	if (is_valid_postfix(expr)) return EXPR_POSTFIX;
