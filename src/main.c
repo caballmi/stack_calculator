@@ -3,7 +3,7 @@
 
 #include "app.h"
 
-int main()
+int main(void)
 {
 	return app_run();
 }
