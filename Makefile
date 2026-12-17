@@ -10,7 +10,7 @@ TEST_CALCULATOR = build/test_calculator
 TEST_MAIN = build/test_main
 
 # Define the application modules aside from main.c
-APP_SRCS = src/stack.c src/calculator.c src/app.c
+APP_SRCS = src/stack.c src/calculator.c src/app.c src/utils.c
 # Define matching object files
 APP_OBJS = $(patsubst src/%.c,build/obj/%.o,$(APP_SRCS))
 # Define object file for main.c
