@@ -5,14 +5,9 @@
 
 #include "app.h"
 #include "utils.h"
+#include "calculator.h"
 
 #define MAX_INPUT 50
-
-int process_postfix_expr(const char *) {
-	char *postfix = "";
-	return 0;
-}
-
 
 int app_run(void)
 {
@@ -43,7 +38,12 @@ int app_run(void)
 		switch (classify_expression(user_input)) {
 			case EXPR_INFIX:
 				fprintf(stdout, "Status: Valid INFIX expression.\n");
-				char *postfix_conversion = infix_to_postifx(user_input);
+				char *postfix_conversion = infix_to_postfix(user_input);
+				fprintf(
+					stdout, 
+					"Postfix conversion: %s\n", 
+					postfix_conversion);
+				free(postfix_conversion);
 				break;
 			case EXPR_POSTFIX:
 				fprintf(stdout, "Status: Valid POSTFIX expression.\n");
