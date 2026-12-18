@@ -171,7 +171,7 @@ char *infix_to_postfix(char *infix) {
 	}
 
 	int result_idx = 0; // Used to update the result
-	char top_char;		// Used to hold data obtained from the stack
+	int top_char;		// Used to hold data obtained from the stack
 
 	// Loop through the expression
 	for (size_t i = 0; i < len; ++i) {
