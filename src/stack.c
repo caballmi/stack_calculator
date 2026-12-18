@@ -3,10 +3,10 @@
 #include <err.h>
 
 
-char_stack_t *stack_init(void)
+Stack *stack_init(void)
 {
 	// Allocate memory for the stack
-	char_stack_t *stack = malloc(sizeof(*stack));
+	Stack *stack = malloc(sizeof(*stack));
 	// Fill struct with initial values
 	stack->items = NULL;
 	stack->size = 0;
@@ -16,7 +16,7 @@ char_stack_t *stack_init(void)
 }
 
 
-stack_status_t stack_destroy(char_stack_t **stack)
+StackStatus stack_destroy(Stack **stack)
 {
 	// If the stack is NULL; do nothing.
 	if (stack == NULL || *stack == NULL) return STACK_ERR_NULL_PTR;
@@ -24,10 +24,10 @@ stack_status_t stack_destroy(char_stack_t **stack)
 	free((*stack)->items); // Release the character array
 	free(*stack);		   // Release the struct itself
 	*stack = NULL;		   // Clear the pointer to avoid accidental use later
-	return 0;
+	return STACK_OK;
 }
 
-int stack_push(char_stack_t *stack, char value)
+StackStatus stack_push(Stack *stack, char value)
 {
 	// Check for NULL input
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
@@ -64,7 +64,7 @@ int stack_push(char_stack_t *stack, char value)
 	return STACK_OK;
 }
 
-int stack_pop(char_stack_t *stack, char *value) {
+StackStatus stack_pop(Stack *stack, char *value) {
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
 	if (value == NULL) return STACK_ERR_INVALID;
 	if (stack_is_empty(stack)) return STACK_ERR_EMPTY;
@@ -77,7 +77,7 @@ int stack_pop(char_stack_t *stack, char *value) {
 }
 
 
-int stack_peek(const char_stack_t *stack, char *value)
+StackStatus stack_peek(const Stack *stack, char *value)
 {
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
 	if (value == NULL) return STACK_ERR_INVALID;
@@ -85,11 +85,11 @@ int stack_peek(const char_stack_t *stack, char *value)
 
 	// Assign peeked item to value
 	*value = stack->items[stack->size-1];
-	return 0;
+	return STACK_OK;
 }
 
 
-int stack_is_empty(const char_stack_t *stack)
+bool stack_is_empty(const Stack *stack)
 {
 	return stack->size == 0;
 }

@@ -12,19 +12,19 @@ typedef enum {
 	STACK_ERR_FULL = -3,
 	STACK_ERR_ALLOC = -4,
 	STACK_ERR_INVALID = -5
-} stack_status_t;
+} StackStatus;
 
 typedef struct {
 	int *items;
 	size_t size;
 	size_t capacity;
-} char_stack_t;
+} Stack;
 
-char_stack_t *stack_init(void);
-stack_status_t stack_destroy(char_stack_t **stack);
-stack_status_t stack_push(char_stack_t *stack, char value);
-stack_status_t stack_pop(char_stack_t *stack, char *value);
-stack_status_t stack_peek(const char_stack_t *stack, char *value);
-stack_status_t stack_is_empty(const char_stack_t *stack);
+Stack *stack_init(void);
+StackStatus stack_destroy(Stack **stack);
+StackStatus stack_push(Stack *stack, char value);
+StackStatus stack_pop(Stack *stack, char *value);
+StackStatus stack_peek(const Stack *stack, char *value);
+bool stack_is_empty(const Stack *stack);
 
 #endif
