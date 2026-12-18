@@ -4,6 +4,7 @@
 typedef enum {
 	CALC_OK,
 	CALC_DIV_BY_ZERO,
+	CALC_ERR
 } CalcStatus;
 
 typedef struct {
@@ -11,7 +12,7 @@ typedef struct {
 	int value;
 } CalcResult;
 
-int process_infix_expr(char *expr);
-int process_postfix_expr(char*expr);
+void process_infix_expr(CalcResult *calc, char *expr);
+void process_postfix_expr(CalcResult *calc, char*expr);
 
 #endif

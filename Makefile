@@ -96,6 +96,7 @@ test: $(TEST_STACK) $(TEST_CALCULATOR) $(TEST_MAIN) $(TEST_UTILS)
 	./$(TEST_UTILS)
 	./$(TEST_MAIN)
 
+
 # Removes the genrated build directory and the calculator executable.
 # Since build contains generated files, its fine to remove it.
 clean:
