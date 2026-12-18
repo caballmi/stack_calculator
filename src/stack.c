@@ -7,6 +7,7 @@ Stack *stack_init(void)
 {
 	// Allocate memory for the stack
 	Stack *stack = malloc(sizeof(*stack));
+	if (stack == NULL) return NULL;
 	// Fill struct with initial values
 	stack->items = NULL;
 	stack->size = 0;
