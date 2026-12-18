@@ -17,6 +17,9 @@ int app_run(void)
 	char *user_input = malloc(MAX_INPUT * sizeof(char));
 	if (user_input == NULL) return -1;
 
+	// Initialize calculator object
+	CalcResult *calc = (CalcResult *)malloc(sizeof(CalcResult));
+
 	// Print intro
 	fprintf(stdout, "=== Welcome to Stack Calculator! ===\n");
 	fprintf(stdout, " -- created by Michael Cabllero  -- \n");
@@ -37,16 +40,10 @@ int app_run(void)
 		// Validate the infix expression
 		switch (classify_expression(user_input)) {
 			case EXPR_INFIX:
-				fprintf(stdout, "Status: Valid INFIX expression.\n");
-				char *postfix_conversion = infix_to_postfix(user_input);
-				fprintf(
-					stdout, 
-					"Postfix conversion: %s\n", 
-					postfix_conversion);
-				free(postfix_conversion);
+				process_infix_expr(calc, user_input);
 				break;
 			case EXPR_POSTFIX:
-				fprintf(stdout, "Status: Valid POSTFIX expression.\n");
+				process_postfix_expr(calc, user_input);
 				break;
 			case EXPR_ERR_INVALID:
 			default:
@@ -63,6 +60,7 @@ int app_run(void)
 		}
 
 	}
+	free(calc);
 	free(user_input);
 	return 0;
 }
