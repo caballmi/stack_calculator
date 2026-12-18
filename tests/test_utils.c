@@ -1,7 +1,6 @@
 #include <stdio.h>
 
 #include "utils.h"
-#include "stack.h"
 
 static int failures = 0;
 
