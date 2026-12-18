@@ -44,7 +44,7 @@ int stack_push(char_stack_t *stack, char value)
 		}
 
 		// Reallocate memory for the items array with the updated capacity
-		char *new_items = realloc(
+		int *new_items = realloc(
 			stack->items,
 			new_capacity * sizeof *stack->items
 		);

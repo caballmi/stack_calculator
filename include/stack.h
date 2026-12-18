@@ -15,7 +15,7 @@ typedef enum {
 } stack_status_t;
 
 typedef struct {
-	char *items;
+	int *items;
 	size_t size;
 	size_t capacity;
 } char_stack_t;
