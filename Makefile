@@ -7,6 +7,7 @@ TARGET = calculator
 # Targets for testing
 TEST_STACK = build/test_stack
 TEST_CALCULATOR = build/test_calculator
+TEST_UTILS = build/test_utils
 TEST_MAIN = build/test_main
 
 # Define the application modules aside from main.c
@@ -47,7 +48,20 @@ build/test-obj/stack.o: src/stack.c
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Link the calculator test runner with teh calculator
+
+# Link the stack utils runner with the utils implementation to create
+# build/test_utils
+$(TEST_UTILS): build/test-obj/test_utils.o \
+			   build/test-obj/utils.o \
+			   build/test-obj/stack.o
+	$(CC) $(CFLAGS) -o $@ $^
+
+build/test-obj/utils.o: src/utils.c
+	mkdir -p $(@D)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+
+# Link the calculator test runner with the calculator
 # and stack implementations
 $(TEST_CALCULATOR): build/test-obj/test_calculator.o \
                     build/test-obj/calculator.o \
@@ -58,13 +72,15 @@ build/test-obj/calculator.o: src/calculator.c
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
+
 # Link the main/application test runner with the application and
 # modules it needs. This assumes src/app.c exists and contains the
 # application logic separate from src/main.c
 $(TEST_MAIN): build/test-obj/test_main.o \
               build/test-obj/app.o \
               build/test-obj/calculator.o \
-              build/test-obj/stack.o
+              build/test-obj/stack.o \
+			  build/test-obj/utils.o
 	$(CC) $(CFLAGS) -o $@ $^
 
 build/test-obj/app.o: src/app.c
@@ -74,9 +90,10 @@ build/test-obj/app.o: src/app.c
 # Builds all three test executables, the nruns each one.
 # If a test program exits witha failure status, make stops and
 # reports that the test target failed.
-test: $(TEST_STACK) $(TEST_CALCULATOR) $(TEST_MAIN)
+test: $(TEST_STACK) $(TEST_CALCULATOR) $(TEST_MAIN) $(TEST_UTILS)
 	./$(TEST_STACK)
 	./$(TEST_CALCULATOR)
+	./$(TEST_UTILS)
 	./$(TEST_MAIN)
 
 # Removes the genrated build directory and the calculator executable.
