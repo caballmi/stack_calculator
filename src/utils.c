@@ -174,7 +174,7 @@ char *infix_to_postfix(char *infix) {
 	char top_char;		// Used to hold data obtained from the stack
 
 	// Loop through the expression
-	for (int i = 0; i < len; ++i) {
+	for (size_t i = 0; i < len; ++i) {
 		char c = infix[i];
 		
 		// Skip empty space
@@ -183,7 +183,7 @@ char *infix_to_postfix(char *infix) {
 		if (isdigit(c)) {
 			while (i < len && isdigit(infix[i]))
 				result[result_idx++] = infix[i++];
-			result[result_idx] = ' ';
+			result[result_idx++] = ' ';
 			--i;
 		}
 		else if (c == '(') // Push '(' onto the stack
