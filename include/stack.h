@@ -22,9 +22,9 @@ typedef struct {
 
 Stack *stack_init(void);
 StackStatus stack_destroy(Stack **stack);
-StackStatus stack_push(Stack *stack, char value);
-StackStatus stack_pop(Stack *stack, char *value);
-StackStatus stack_peek(const Stack *stack, char *value);
+StackStatus stack_push(Stack *stack, int value);
+StackStatus stack_pop(Stack *stack, int *value);
+StackStatus stack_peek(const Stack *stack, int *value);
 bool stack_is_empty(const Stack *stack);
 
 #endif

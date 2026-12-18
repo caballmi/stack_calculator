@@ -28,7 +28,7 @@ StackStatus stack_destroy(Stack **stack)
 	return STACK_OK;
 }
 
-StackStatus stack_push(Stack *stack, char value)
+StackStatus stack_push(Stack *stack, int value)
 {
 	// Check for NULL input
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
@@ -65,7 +65,7 @@ StackStatus stack_push(Stack *stack, char value)
 	return STACK_OK;
 }
 
-StackStatus stack_pop(Stack *stack, char *value) {
+StackStatus stack_pop(Stack *stack, int *value) {
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
 	if (value == NULL) return STACK_ERR_INVALID;
 	if (stack_is_empty(stack)) return STACK_ERR_EMPTY;
@@ -78,7 +78,7 @@ StackStatus stack_pop(Stack *stack, char *value) {
 }
 
 
-StackStatus stack_peek(const Stack *stack, char *value)
+StackStatus stack_peek(const Stack *stack, int *value)
 {
 	if (stack == NULL) return STACK_ERR_NULL_PTR;
 	if (value == NULL) return STACK_ERR_INVALID;
