@@ -46,7 +46,7 @@ int operator_precedence(char c)
  * @return true if the expression is a valid infix expression,
  * false otherwise
  */
-bool is_valid_infix(const char *expr)
+bool is_valid_infix(char *expr)
 {
 	// Empty or NULL string is invalid.
 	if (expr == NULL || *expr == '\0') return false;
@@ -108,7 +108,7 @@ bool is_valid_infix(const char *expr)
 	return (paren_balance == 0 && !expecting_operand);
 }
 
-bool is_valid_postfix(const char *expr) {
+bool is_valid_postfix(char *expr) {
 	if (expr == NULL || *expr == '\0') return false;
 
 	int stack_depth = 0;
@@ -163,7 +163,7 @@ char *infix_to_postfix(char *infix) {
 
 	// Allocate memory for the result and initialize the stack;
 	char *result = (char *)malloc(sizeof(char) * len);
-	char_stack_t *stack = stack_init();
+	Stack *stack = stack_init();
 	if (result == NULL || stack == NULL) {
 		free(result);
 		stack_destroy(&stack);
@@ -254,7 +254,7 @@ char *infix_to_postfix(char *infix) {
  * @param expr The string to be evaluated.
  * @return expr_t enum value identifying the type of function it is.
  */
-expr_t classify_expression(const char *expr) {
+expr_t classify_expression(char *expr) {
 	if (is_valid_infix(expr)) return EXPR_INFIX;
 	if (is_valid_postfix(expr)) return EXPR_POSTFIX;
 	return EXPR_ERR_INVALID;

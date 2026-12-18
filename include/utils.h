@@ -9,9 +9,9 @@ typedef enum {
 
 bool is_operator(char c);
 int operator_precedence(char c);
-bool is_valid_infix(const char *expr);
-bool is_valid_postfix(const char *expr);
+bool is_valid_infix(char *expr);
+bool is_valid_postfix(char *expr);
 char *infix_to_postfix(char *infix);
-expr_t classify_expression(const char *expr);
+expr_t classify_expression(char *expr);
 
 #endif
