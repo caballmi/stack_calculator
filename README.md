@@ -31,8 +31,6 @@ Commands: help, quit
 > quit
 Goodbye.
 ```
-```
-```
 
 Expressions are entered on one line, and evaluated by the calculator to determine their 
 validity before calculating the result.
